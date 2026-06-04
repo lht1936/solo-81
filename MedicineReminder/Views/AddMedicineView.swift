@@ -170,7 +170,14 @@ struct AddMedicineView: View {
             
             isProcessingOCR = true
             
+            let gotAccess = url.startAccessingSecurityScopedResource()
+            
             DispatchQueue.global(qos: .userInitiated).async {
+                defer {
+                    if gotAccess {
+                        url.stopAccessingSecurityScopedResource()
+                    }
+                }
                 do {
                     let imageData = try Data(contentsOf: url)
                     if let image = NSImage(data: imageData) {
