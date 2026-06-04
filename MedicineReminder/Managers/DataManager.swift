@@ -28,6 +28,9 @@ class DataManager: ObservableObject {
     
     func loadMedicines() {
         let fileURL = getMedicinesFileURL()
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            return
+        }
         do {
             let data = try Data(contentsOf: fileURL)
             medicines = try JSONDecoder().decode([Medicine].self, from: data)
@@ -75,6 +78,9 @@ class DataManager: ObservableObject {
     
     func loadFamilyMembers() {
         let fileURL = getFamilyMembersFileURL()
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            return
+        }
         do {
             let data = try Data(contentsOf: fileURL)
             familyMembers = try JSONDecoder().decode([String].self, from: data)
